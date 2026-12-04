@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library.Lend – เข้าสู่ระบบ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap">
+<style>
+/* Library.Lend – ไม่มีโค้ดสี */
+:root{
+--s1:8px;--s2:13px;--s3:21px;--s4:34px;--s5:55px;--t0:17px;--t1:26px;--t2:34px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+a,a:visited{color:inherit}
+body{font:400 var(--t0)/1.7 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3,.serif{font-weight:700;line-height:1.35}
+h2{font-size:var(--t1);margin:var(--s5) 0 var(--s3)}
+small,.mut{font-size:14px}
+.mono{font-size:14px;font-weight:500}
+:focus-visible{outline:3px solid;outline-offset:3px}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;border-right:1px solid;padding:var(--s3);display:grid;grid-template-rows:1fr auto 1fr}
+.brand{font-weight:700;font-size:26px;line-height:1.2;text-decoration:none}
+.rail nav{display:flex;flex-direction:column;gap:4px;align-self:center}
+.rail nav a{padding:var(--s2) var(--s3);border-radius:12px;text-decoration:none;transition:.15s}
+.rail nav a.on{font-weight:500}
+.rail .foot{align-self:end;display:flex;flex-direction:column;gap:var(--s2)}
+main{padding:var(--s5);max-width:1140px;width:100%}
+.head{margin-bottom:var(--s4)}
+.head h1{font-size:var(--t2)}
+.btn{font:500 var(--t0)/1.4 "IBM Plex Sans Thai","Noto Sans Thai",sans-serif;min-height:46px;padding:0 var(--s3);border-radius:12px;border:1px solid;cursor:pointer;transition:.15s}
+.btn:disabled{box-shadow:none;cursor:not-allowed}
+.btn.full{width:100%}
+.field,select,textarea{display:block;width:100%;font:inherit;border:1px solid;border-radius:12px;padding:12px var(--s3);min-height:48px;transition:.15s}
+.field:focus,select:focus,textarea:focus{outline:0}
+textarea{min-height:200px;resize:vertical}
+label,label.mono{display:block;margin:var(--s3) 0 var(--s1);font-size:15px;font-weight:500}
+.big-in{font-size:19px}
+.row2{display:flex;gap:var(--s2);max-width:640px}.row2 .field{flex:1}
+.msg{min-height:26px;margin:var(--s1) 0;font-size:15px}
+.pw{position:relative}.pw .field{padding-right:76px}
+.pw button{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.card{border-radius:18px;padding:var(--s4)}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.cell{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;border:0;border-radius:18px;padding:var(--s3);min-height:144px;font:inherit;text-decoration:none;transition:.2s}
+button.cell,a.cell{cursor:pointer}
+button.cell:hover,a.cell:hover{transform:translateY(-3px)}
+.cell b{font-size:19px;line-height:1.4}
+.cell .go{margin-top:auto;padding-top:var(--s2)}
+.cell .mono,.row .mono{padding:1px 12px;border-radius:99px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0}
+.tab{border:0;padding:8px var(--s3);border-radius:99px;font:inherit;cursor:pointer;transition:.15s}
+.row{display:grid;grid-template-columns:1.618fr 120px 150px;gap:var(--s3);align-items:center;border-radius:16px;padding:var(--s3);margin-bottom:var(--s2)}
+.row.th,.row>.mono:first-child,.row .hide{display:none}
+.row .mono{justify-self:start}
+.row h3{font-size:19px}
+.notice{border-radius:12px;padding:var(--s2) var(--s3);margin-bottom:var(--s3);font-weight:500}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.figs div{border-radius:18px;padding:var(--s3)}
+.figs b{display:block;font-size:var(--t2);line-height:1.3}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s3)}
+.ticket{display:grid;grid-template-columns:1fr;border-radius:18px;overflow:hidden}
+.ticket .mn{padding:var(--s3)}.ticket .mn h3{font-size:19px;margin:6px 0}
+.ticket .stub{border-top:2px dashed;padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);justify-content:space-between}
+.ticket .stub b{display:block;font-size:var(--t1);line-height:1.3}
+.ticket.empty{box-shadow:none;border:2px dashed}
+.ticket.empty .stub{border-top:0}
+.late{text-decoration:underline}.sp{display:none}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);border-radius:18px;padding:var(--s4);margin-top:var(--s5);align-items:start}
+.ledger h2{margin:0}
+.two{display:grid;grid-template-columns:1.618fr 1fr;gap:var(--s4);align-items:start}
+.two>div:first-child{border-radius:18px;padding:var(--s4)}
+.dl{border-radius:18px;padding:var(--s3) var(--s4)}
+.dl div{display:flex;justify-content:space-between;padding:var(--s2) 0;border-top:1px solid}
+.dl .mono+div{border-top:0}.dl .lead{display:none}
+#toast{position:fixed;left:50%;bottom:var(--s4);transform:translate(-50%,21px);padding:13px var(--s3);border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.app{grid-template-columns:1fr}
+.rail{position:static;height:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid;padding:var(--s2) var(--s3)}
+.rail nav{flex-direction:row;width:100%;order:3;overflow-x:auto;align-self:auto}.rail nav a{white-space:nowrap;padding:var(--s1) var(--s2)}
+.rail .foot{flex-direction:row;align-items:center}.rail .foot .mono{display:none}
+main{padding:var(--s3) var(--s2) var(--s5)}.head h1{font-size:var(--t1)}
+.nine{grid-template-columns:repeat(2,1fr)}.figs,.slots,.ledger,.two{grid-template-columns:1fr}
+.row{grid-template-columns:1fr;gap:var(--s2)}.card,.ledger,.two>div:first-child{padding:var(--s3)}}
+button,select,textarea,.field{background:none;color:inherit}
+::placeholder{color:inherit;opacity:1}
+#toast{border:2px solid}
+.btn:disabled{background:none;color:inherit}
+</style>
+</head>
+<body data-page="login">
+<div class="app">
+<aside class="rail">
+<div><a class="brand" href="index.html">Library<br>.Lend</a></div><nav><a href="index.html">หน้าหลัก</a><a href="catalog.html">ค้นหาหนังสือ</a><a href="account.html">หนังสือของฉัน</a><a href="report.html">แจ้งปัญหา</a><a href="member.html" class="on" aria-current="page">เข้าสู่ระบบ</a></nav>
+<div class="foot"><span class="mono mut" id="today"></span><button class="btn" id="who">เข้าสู่ระบบ</button></div>
+</aside>
+<main>
+<div class="head"><h1>เข้าสู่ระบบ</h1></div>
+<div class="card" style="max-width:480px">
+<div>
+<div class="tabs" style="margin-top:0"><button class="tab on" id="tl">เข้าสู่ระบบ</button><button class="tab" id="tr">สมัครสมาชิก</button></div>
+<label for="mid" class="mono" style="margin-top:0">เลขบัตรสมาชิก 8 หลัก</label>
+<input class="field" id="mid" inputmode="numeric" maxlength="8" autocomplete="off">
+<label for="pw1" class="mono">รหัสผ่าน · อย่างน้อย 8 ตัว</label>
+<div class="pw"><input class="field" id="pw1" type="password"><button type="button" id="eye">แสดง</button></div>
+<div id="rep" hidden><label for="pw2" class="mono">ยืนยันรหัสผ่าน</label><input class="field" id="pw2" type="password"></div>
+<p class="msg" id="lwhy"></p>
+<button class="btn solid" id="lgo" disabled style="min-width:233px">เข้าสู่ระบบ</button>
+</div>
+</div>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+/* Library.Lend – สคริปต์ใช้ร่วมกันทุกหน้า (ข้อมูลเก็บใน localStorage) */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const on=(s,k,f)=>{const e=$(s);if(e)e[k]=f};
+const MAX=3,FINE=5,DAY=864e5,P=document.body.dataset.page;
+const go=u=>{location.href=u};
+
+/* ข้อมูลหนังสือ */
+const B=[
+{id:'b1',n:'510.1 ส',t:'แคลคูลัสเบื้องต้น',a:'ดร.สมชาย',c:'คณิตศาสตร์',p:0},
+{id:'b2',n:'530 ฟ',t:'ฟิสิกส์ทั่วไป',a:'ดร.วิภา',c:'วิทยาศาสตร์',p:1},
+{id:'b3',n:'006.3 พ',t:'พื้นฐานปัญญาประดิษฐ์',a:'ดร.ธนา',c:'เทคโนโลยี',p:2,out:1},
+{id:'b4',n:'428 อ',t:'ภาษาอังกฤษเพื่อการสื่อสาร',a:'Jane Doe',c:'ภาษา',p:3},
+{id:'b5',n:'512.5 พ',t:'พีชคณิตเชิงเส้น',a:'ดร.นภา',c:'คณิตศาสตร์',p:4},
+{id:'b6',n:'540 ค',t:'เคมีพื้นฐาน',a:'ดร.ชัย',c:'วิทยาศาสตร์',p:5,out:1},
+{id:'b7',n:'005.1 ก',t:'การเขียนโปรแกรมเบื้องต้น',a:'ดร.ปิติ',c:'เทคโนโลยี',p:0},
+{id:'b8',n:'808 ก',t:'การเขียนเชิงวิชาการ',a:'ดร.มาลี',c:'ภาษา',p:2},
+{id:'b9',n:'519.5 ส',t:'สถิติเพื่อการวิเคราะห์',a:'ดร.กิตติ',c:'คณิตศาสตร์',p:3}];
+const bk=id=>B.find(b=>b.id===id);
+
+/* สถานะ: เก็บถาวรใน localStorage, ค่าค้นหาเก็บใน sessionStorage */
+let S;try{S=JSON.parse(localStorage.getItem('lend'))}catch(_){}
+S=S||{loans:[{id:'b1',left:3},{id:'b5',left:-2}],unpaid:0,resv:[],me:null};
+const save=()=>{try{localStorage.setItem('lend',JSON.stringify(S))}catch(_){}};
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k)||'';sessionStorage.setItem(k,v)}catch(_){return''}};
+const taken=id=>S.loans.some(l=>l.id===id);
+const owed=()=>S.unpaid+S.loans.filter(l=>l.left<0).reduce((s,l)=>s-l.left*FINE,0);
+let view='list',cat=ss('cat')||'ทั้งหมด',q=ss('q'),pend=null,payPend=false,mode='login';
+const now=new Date(),d7=new Date(+now+7*DAY);
+const th=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* แถบด้านข้าง */
+$('#today').textContent=now.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const who=()=>{$('#who').textContent=S.me?'ออกจากระบบ':'เข้าสู่ระบบ'};
+on('#who','onclick',()=>{if(S.me){S.me=null;save();who();toast('ออกจากระบบแล้ว')}else go('member.html')});who();
+
+/* index.html */
+function drawHome(){
+$('#nine').innerHTML=B.map(b=>`<button class="cell" data-q="${b.t}"><span class="mono">${b.out||taken(b.id)?'○ ถูกยืม':'● ว่าง'}</span><b class="serif">${b.t}</b><small>${b.a}</small></button>`).join('')}
+on('#hq','onkeydown',e=>{if(e.key==='Enter'){ss('q',e.target.value.trim());ss('cat','ทั้งหมด');go('catalog.html')}});
+
+/* catalog.html */
+function reason(){return owed()>0?'ชำระค่าปรับก่อนจึงจะยืมเพิ่มได้':S.loans.length>=MAX?`ยืมครบ ${MAX} เล่มแล้ว คืนก่อนจึงยืมเพิ่มได้`:''}
+function drawSearch(){const cs=['ทั้งหมด',...new Set(B.map(b=>b.c))],r=reason();
+$('#tabs').innerHTML=cs.map(c=>`<button class="tab${c===cat?' on':''}" data-cat="${c}">${c}</button>`).join('');
+$('#snote').innerHTML=r?`<div class="notice">⚠ ${r}</div>`:'';
+$('.th').style.display=view==='grid'?'none':'';
+const list=B.filter(b=>(cat==='ทั้งหมด'||b.c===cat)&&(!q||(b.t+b.a).includes(q)));
+const st=b=>taken(b.id)?'✓ ยืมอยู่':!b.out?'● ว่าง':'○ ถูกยืม';
+const btnOf=b=>{const mine=taken(b.id),free=!b.out&&!mine;
+if(mine)return '<button class="btn" disabled>ยืมอยู่</button>';
+if(!free)return S.resv.includes(b.id)?'<button class="btn" disabled>จองแล้ว</button>':`<button class="btn" data-act="resv" data-id="${b.id}">จองคิว</button>`;
+return r?'<button class="btn" disabled>ยืมไม่ได้</button>':`<button class="btn solid" data-act="borrow" data-id="${b.id}">ยืมเล่มนี้</button>`};
+$('#srows').innerHTML=!list.length?'<p class="row">ไม่พบหนังสือ ลองเปลี่ยนคำค้นหา</p>':view==='grid'?`<div class="nine">${list.map(b=>`<div class="cell"><i class="p${b.p}"></i><span class="mono">${b.n} · ${st(b)}</span><b class="serif">${b.t}</b><small>${b.a}</small><span class="go">${btnOf(b)}</span></div>`).join('')}</div>`:list.map(b=>`<div class="row"><span class="mono">${b.n}</span><div><h3>${b.t}</h3><small>${b.a}</small></div><span class="mut hide">${b.c}</span><span class="mono">${st(b)}</span><div>${btnOf(b)}</div></div>`).join('')}
+if(P==='search'){$('#q').value=q;on('#q','oninput',e=>{q=e.target.value.trim();ss('q',q);drawSearch()})}
+
+/* account.html */
+function drawMine(){
+$('#fq').textContent=`${S.loans.length} / ${MAX}`;$('#owed').textContent=owed()+' ฿';
+const nx=S.loans.length?Math.min(...S.loans.map(l=>l.left)):null;
+$('#fn').textContent=nx===null?'—':nx<0?'เกินกำหนด':th(new Date(+now+nx*DAY));
+$('#loans').innerHTML=Array.from({length:MAX},(_,i)=>{const l=S.loans[i],blk=owed()>0;
+if(!l)return `<div class="ticket empty"><div class="mn"><span class="mono">ช่องที่ ${i+1} · ว่าง</span><h3>ยังว่างอยู่</h3><small>${blk?'ชำระค่าปรับก่อนจึงยืมได้':'ยืมได้อีก 1 เล่ม'}</small></div><div class="stub"><button class="btn" ${blk?'disabled':''} onclick="go('catalog.html')">เลือกหนังสือ</button></div></div>`;
+const b=bk(l.id),late=l.left<0;
+const act=pend===l.id?`<div style="display:flex;gap:var(--s1);flex-wrap:wrap"><button class="btn solid" data-act="yes" data-id="${l.id}">ยืนยันคืน</button><button class="btn" data-act="no">ยกเลิก</button></div>`:`<button class="btn" data-act="ret" data-id="${l.id}">คืนหนังสือ</button>`;
+return `<div class="ticket"><div class="sp p${b.p}"></div><div class="mn"><span class="mono">ช่องที่ ${i+1}</span><h3>${b.t}</h3><small>${b.a}</small></div><div class="stub"><div><span class="mono">${late?'เกินกำหนด':'เหลือเวลา'}</span><b class="${late?'late':''}">${late?-l.left:l.left} วัน</b>${late?`<br><small>ปรับ ${-l.left*FINE} บาท</small>`:''}</div>${act}</div></div>`}).join('');
+upPay()}
+function upPay(){const o=owed(),m=$('#pay').value,late=S.loans.some(l=>l.left<0);
+$('#paybtn').disabled=!(o>0&&m&&!late);$('#paybtn').textContent=payPend?`ยืนยันชำระ ${o} บาท`:'ชำระค่าปรับ';
+$('#paywhy').textContent=o===0?'ไม่มียอดค้างชำระ':late?'คืนเล่มที่เกินกำหนดก่อน':!m?'เลือกวิธีชำระก่อน':''}
+on('#pay','onchange',()=>{payPend=false;upPay()});
+on('#paybtn','onclick',()=>{if(!payPend){payPend=true;return upPay()}S.unpaid=0;save();payPend=false;$('#pay').value='';toast('ชำระค่าปรับแล้ว (ระบบจำลอง)');drawMine()});
+
+/* คลิกร่วม: หมวดหมู่ / ยืม / จอง / คืน */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-cat],[data-view],[data-q]');if(!t)return;
+if(t.dataset.view){view=t.dataset.view;ss('view',view);return drawSearch()}
+if(t.dataset.q){ss('q',t.dataset.q);ss('cat','ทั้งหมด');return go('catalog.html')}
+
+if(t.dataset.cat){cat=t.dataset.cat;ss('cat',cat);ss('q','');if(P==='search'){q='';$('#q').value='';drawSearch()}else go('catalog.html');return}
+const id=t.dataset.id,a=t.dataset.act;
+if(a==='borrow'&&!reason()&&!taken(id)){S.loans.push({id,left:7});save();toast('ยืมสำเร็จ · คืนภายใน 7 วัน');drawSearch()}
+if(a==='resv'){S.resv.push(id);save();toast('จองคิวแล้ว');drawSearch()}
+if(a==='ret'){pend=id;drawMine()}
+if(a==='no'){pend=null;drawMine()}
+if(a==='yes'){const l=S.loans.find(x=>x.id===id);if(l.left<0)S.unpaid+=-l.left*FINE;S.loans=S.loans.filter(x=>x!==l);save();pend=null;toast('คืนสำเร็จ'+(l.left<0?' · มีค่าปรับค้างชำระ':''));drawMine()}});
+
+/* report.html */
+function upC(){const n=$('#msg').value.trim().length,s=$('#sub').value;
+$('#cnt').textContent=$('#msg').value.length+' / 500';$('#send').disabled=!(s&&n>=20);
+$('#swhy').textContent=!s?'เลือกหัวข้อก่อน':n<20?`พิมพ์อีก ${20-n} ตัวอักษร`:''}
+on('#sub','onchange',upC);on('#msg','oninput',upC);
+on('#send','onclick',()=>{toast('ส่งเรื่องแล้ว เราจะติดต่อกลับ');$('#sub').value='';$('#msg').value='';upC()});
+
+/* member.html */
+function upL(){const id=$('#mid').value,p=$('#pw1').value,reg=mode==='register';
+const e=id.length<8?'เลขบัตรต้องครบ 8 หลัก':p.length<8?'รหัสผ่านต้องมีอย่างน้อย 8 ตัว':reg&&$('#pw2').value!==p?'รหัสผ่านสองช่องไม่ตรงกัน':'';
+$('#lgo').disabled=!!e;$('#lwhy').textContent=(id||p)?e:''}
+on('#mid','oninput',e=>{e.target.value=e.target.value.replace(/\D/g,'');upL()});
+on('#pw1','oninput',upL);on('#pw2','oninput',upL);
+on('#eye','onclick',()=>{const p=$('#pw1'),s=p.type==='password';p.type=s?'text':'password';$('#eye').textContent=s?'ซ่อน':'แสดง'});
+function setMode(m){mode=m;$('#tl').classList.toggle('on',m==='login');$('#tr').classList.toggle('on',m==='register');$('#rep').hidden=m==='login';$('#lgo').textContent=m==='login'?'เข้าสู่ระบบ':'สมัครสมาชิก';upL()}
+on('#tl','onclick',()=>setMode('login'));on('#tr','onclick',()=>setMode('register'));
+on('#lgo','onclick',()=>{S.me=$('#mid').value;save();ss('toast',mode==='login'?'เข้าสู่ระบบแล้ว':'สมัครสมาชิกสำเร็จ');go('index.html')});
+
+/* เริ่มทำงานตามหน้า */
+({home:drawHome,search:drawSearch,mine:drawMine,contact:upC,login:upL})[P]?.();
+const pt=ss('toast');if(pt){ss('toast','');toast(pt)}
+
+on('#hgo','onclick',()=>{ss('q',$('#hq').value.trim());ss('cat','ทั้งหมด');go('catalog.html')});
+</script>
+</body>
+</html>
